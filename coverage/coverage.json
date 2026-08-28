@@ -1,0 +1,471 @@
+{
+  "$schema": "https://raw.githubusercontent.com/simplecov-ruby/simplecov/main/schemas/coverage-v1.0.schema.json",
+  "meta": {
+    "schema_version": "1.0",
+    "simplecov_version": "1.1.1",
+    "command_name": "RSpec",
+    "project_name": "Slimpenstore",
+    "timestamp": "2026-08-28T15:25:45.723-03:00",
+    "root": "/home/manoel/projetos/slimpenstore",
+    "commit": null,
+    "primary_coverage": "line",
+    "line_coverage": true,
+    "branch_coverage": false,
+    "method_coverage": false
+  },
+  "total": {
+    "lines": {
+      "covered": 36,
+      "missed": 21,
+      "omitted": 68,
+      "total": 57,
+      "percent": 63.1578947368421,
+      "strength": 1.9298245614035088
+    }
+  },
+  "coverage": {
+    "app/controllers/application_controller.rb": {
+      "source": [
+        "# app/controllers/application_controller.rb",
+        "class ApplicationController < ActionController::Base",
+        "  before_action :configure_permitted_parameters, if: :devise_controller?",
+        "",
+        "  protected",
+        "",
+        "  def configure_permitted_parameters",
+        "    devise_parameter_sanitizer.permit(:sign_up, keys: [:name, :phone])",
+        "    devise_parameter_sanitizer.permit(:account_update, keys: [:name, :phone])",
+        "  end",
+        "end",
+        "# Permitir os Novos Parâmetros no Devise Controller",
+        "",
+        "# Como adicionamos o campo name e phone no cadastro"
+      ],
+      "lines": [
+        null,
+        0,
+        0,
+        null,
+        0,
+        null,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lines_covered_percent": 0.0,
+      "covered_lines": 0,
+      "missed_lines": 6,
+      "omitted_lines": 8,
+      "total_lines": 6
+    },
+    "app/helpers/application_helper.rb": {
+      "source": [
+        "module ApplicationHelper",
+        "end"
+      ],
+      "lines": [
+        0,
+        null
+      ],
+      "lines_covered_percent": 0.0,
+      "covered_lines": 0,
+      "missed_lines": 1,
+      "omitted_lines": 1,
+      "total_lines": 1
+    },
+    "app/jobs/application_job.rb": {
+      "source": [
+        "class ApplicationJob < ActiveJob::Base",
+        "  # Automatically retry jobs that encountered a deadlock",
+        "  # retry_on ActiveRecord::Deadlocked",
+        "",
+        "  # Most jobs are safe to ignore if the underlying records are no longer available",
+        "  # discard_on ActiveJob::DeserializationError",
+        "end"
+      ],
+      "lines": [
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lines_covered_percent": 0.0,
+      "covered_lines": 0,
+      "missed_lines": 1,
+      "omitted_lines": 6,
+      "total_lines": 1
+    },
+    "app/mailers/application_mailer.rb": {
+      "source": [
+        "class ApplicationMailer < ActionMailer::Base",
+        "  default from: \"from@example.com\"",
+        "  layout \"mailer\"",
+        "end"
+      ],
+      "lines": [
+        0,
+        0,
+        0,
+        null
+      ],
+      "lines_covered_percent": 0.0,
+      "covered_lines": 0,
+      "missed_lines": 3,
+      "omitted_lines": 1,
+      "total_lines": 3
+    },
+    "app/models/address.rb": {
+      "source": [
+        "# app/models/address.rb",
+        "class Address < ApplicationRecord",
+        "  belongs_to :user",
+        "end"
+      ],
+      "lines": [
+        null,
+        0,
+        0,
+        null
+      ],
+      "lines_covered_percent": 0.0,
+      "covered_lines": 0,
+      "missed_lines": 2,
+      "omitted_lines": 2,
+      "total_lines": 2
+    },
+    "app/models/application_record.rb": {
+      "source": [
+        "class ApplicationRecord < ActiveRecord::Base",
+        "  primary_abstract_class",
+        "end"
+      ],
+      "lines": [
+        1,
+        1,
+        null
+      ],
+      "lines_covered_percent": 100.0,
+      "covered_lines": 2,
+      "missed_lines": 0,
+      "omitted_lines": 1,
+      "total_lines": 2
+    },
+    "app/models/category.rb": {
+      "source": [
+        "# app/models/category.rb",
+        "class Category < ApplicationRecord",
+        "  extend FriendlyId",
+        "  friendly_id :name, use: :slugged",
+        "",
+        "  # Relação com Products com proteção contra deleção acidental",
+        "  has_many :products, dependent: :restrict_with_error",
+        "",
+        "  # Escopo padrão por ordem de exibição/posição e nome",
+        "  default_scope { order(position: :asc, name: :asc) }",
+        "",
+        "  # Validações",
+        "  validates :name, presence: true,",
+        "                   uniqueness: { case_sensitive: false },",
+        "                   length: { minimum: 2, maximum: 80 }",
+        "  validates :position, numericality: { only_integer: true, greater_than_or_equal_to: 0 }",
+        "",
+        "  # Regenera o slug quando o nome mudar",
+        "  def should_generate_new_friendly_id?",
+        "    name_changed? || super",
+        "  end",
+        "end"
+      ],
+      "lines": [
+        null,
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        null,
+        null,
+        18,
+        null,
+        null,
+        1,
+        null,
+        null,
+        1,
+        null,
+        null,
+        1,
+        4,
+        null,
+        null
+      ],
+      "lines_covered_percent": 100.0,
+      "covered_lines": 9,
+      "missed_lines": 0,
+      "omitted_lines": 13,
+      "total_lines": 9
+    },
+    "app/models/product.rb": {
+      "source": [
+        "# app/models/product.rb",
+        "class Product < ApplicationRecord",
+        "  extend FriendlyId",
+        "  friendly_id :name, use: :slugged",
+        "",
+        "  # Associações",
+        "  belongs_to :category",
+        "",
+        "  # Active Storage (se for anexar imagens dos produtos)",
+        "  has_many_attached :images",
+        "",
+        "  # Escopos para consultas no catálogo",
+        "  scope :published, -> { where(published: true) }",
+        "  scope :on_sale, -> { where(published: true, on_sale: true) }",
+        "  scope :in_stock, -> { where(\"stock_quantity > 0\") }",
+        "",
+        "  # Validações de presença e formato",
+        "  validates :name, presence: true, length: { minimum: 2, maximum: 150 }",
+        "  validates :description, presence: true",
+        "  validates :sku, uniqueness: { case_sensitive: false }, allow_blank: true",
+        "  validates :stock_quantity, numericality: { only_integer: true, greater_than_or_equal_to: 0 }",
+        "  validates :price, numericality: { greater_than: 0 }",
+        "  validates :promo_price, numericality: { greater_than: 0, less_than: :price }, allow_nil: true",
+        "",
+        "  validate :promo_price_consistency",
+        "",
+        "  # Retorna o preço real cobrado no checkout",
+        "  def current_price",
+        "    on_sale? && promo_price.present? ? promo_price : price",
+        "  end",
+        "",
+        "  # Verifica disponibilidade",
+        "  def in_stock?",
+        "    stock_quantity.positive?",
+        "  end",
+        "",
+        "  def should_generate_new_friendly_id?",
+        "    name_changed? || super",
+        "  end",
+        "",
+        "  private",
+        "",
+        "  def promo_price_consistency",
+        "    if on_sale? && promo_price.blank?",
+        "      errors.add(:promo_price, \"deve ser preenchido quando o produto estiver em promoção\")",
+        "    end",
+        "  end",
+        "end"
+      ],
+      "lines": [
+        null,
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        null,
+        null,
+        1,
+        null,
+        null,
+        1,
+        1,
+        1,
+        null,
+        null,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        null,
+        1,
+        null,
+        null,
+        1,
+        3,
+        null,
+        null,
+        null,
+        1,
+        2,
+        null,
+        null,
+        1,
+        28,
+        null,
+        null,
+        1,
+        null,
+        1,
+        25,
+        1,
+        null,
+        null,
+        null
+      ],
+      "lines_covered_percent": 100.0,
+      "covered_lines": 25,
+      "missed_lines": 0,
+      "omitted_lines": 23,
+      "total_lines": 25
+    },
+    "app/models/user.rb": {
+      "source": [
+        "# app/models/user.rb",
+        "class User < ApplicationRecord",
+        "  # Módulos Devise padrão",
+        "  devise :database_authenticatable, :registerable,",
+        "         :recoverable, :rememberable, :validatable",
+        "",
+        "  # Associações com endereços",
+        "  has_many :addresses, dependent: :destroy",
+        "",
+        "  # Enum mapeado para o tipo PostgreSQL",
+        "  enum :role, { user: \"user\", admin: \"admin\" }, default: :user",
+        "",
+        "  # Validações de integridade",
+        "  validates :name, presence: true, length: { minimum: 2, maximum: 120 }",
+        "  validates :phone, length: { maximum: 20 }, allow_blank: true",
+        "",
+        "  # Método utilitário para checagem rápida de privilégios",
+        "  def admin?",
+        "    role == \"admin\"",
+        "  end",
+        "end"
+      ],
+      "lines": [
+        null,
+        0,
+        null,
+        0,
+        null,
+        null,
+        null,
+        0,
+        null,
+        null,
+        0,
+        null,
+        null,
+        0,
+        0,
+        null,
+        null,
+        0,
+        0,
+        null,
+        null
+      ],
+      "lines_covered_percent": 0.0,
+      "covered_lines": 0,
+      "missed_lines": 8,
+      "omitted_lines": 13,
+      "total_lines": 8
+    }
+  },
+  "groups": {
+    "Controllers": {
+      "lines": {
+        "covered": 0,
+        "missed": 6,
+        "omitted": 8,
+        "total": 6,
+        "percent": 0.0,
+        "strength": 0.0
+      },
+      "files": [
+        "app/controllers/application_controller.rb"
+      ]
+    },
+    "Channels": {
+      "lines": {
+        "covered": 0,
+        "missed": 0,
+        "omitted": 0,
+        "total": 0,
+        "percent": 100.0,
+        "strength": 0.0
+      },
+      "files": []
+    },
+    "Models": {
+      "lines": {
+        "covered": 36,
+        "missed": 10,
+        "omitted": 52,
+        "total": 46,
+        "percent": 78.26086956521739,
+        "strength": 2.391304347826087
+      },
+      "files": [
+        "app/models/address.rb",
+        "app/models/application_record.rb",
+        "app/models/category.rb",
+        "app/models/product.rb",
+        "app/models/user.rb"
+      ]
+    },
+    "Mailers": {
+      "lines": {
+        "covered": 0,
+        "missed": 3,
+        "omitted": 1,
+        "total": 3,
+        "percent": 0.0,
+        "strength": 0.0
+      },
+      "files": [
+        "app/mailers/application_mailer.rb"
+      ]
+    },
+    "Helpers": {
+      "lines": {
+        "covered": 0,
+        "missed": 1,
+        "omitted": 1,
+        "total": 1,
+        "percent": 0.0,
+        "strength": 0.0
+      },
+      "files": [
+        "app/helpers/application_helper.rb"
+      ]
+    },
+    "Jobs": {
+      "lines": {
+        "covered": 0,
+        "missed": 1,
+        "omitted": 6,
+        "total": 1,
+        "percent": 0.0,
+        "strength": 0.0
+      },
+      "files": [
+        "app/jobs/application_job.rb"
+      ]
+    },
+    "Libraries": {
+      "lines": {
+        "covered": 0,
+        "missed": 0,
+        "omitted": 0,
+        "total": 0,
+        "percent": 100.0,
+        "strength": 0.0
+      },
+      "files": []
+    }
+  },
+  "errors": {}
+}

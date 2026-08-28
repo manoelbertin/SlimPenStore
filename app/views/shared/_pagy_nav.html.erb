@@ -1,0 +1,36 @@
+<!-- app/views/shared/_pagy_nav.html.erb -->
+<nav class="flex items-center justify-between border-t border-slate-200 px-4 py-3 sm:px-6 mt-8" aria-label="Pagination">
+  <div class="hidden sm:block">
+    <p class="text-sm text-slate-600">
+      Mostrando itens de
+      <span class="font-semibold text-slate-900"><%= pagy.from %></span>
+      até
+      <span class="font-semibold text-slate-900"><%= pagy.to %></span>
+      de um total de
+      <span class="font-semibold text-slate-900"><%= pagy.count %></span>
+      resultados
+    </p>
+  </div>
+
+  <div class="flex flex-1 justify-between sm:justify-end gap-2">
+    <% if pagy.prev %>
+      <%= link_to pagy_url_for(pagy, pagy.prev), class: "inline-flex items-center px-4 py-2 border border-slate-300 text-sm font-medium rounded-lg text-slate-700 bg-white hover:bg-slate-50 transition" do %>
+        &larr; Anterior
+      <% end %>
+    <% else %>
+      <span class="inline-flex items-center px-4 py-2 border border-slate-200 text-sm font-medium rounded-lg text-slate-400 bg-slate-50 cursor-not-allowed">
+        &larr; Anterior
+      </span>
+    <% end %>
+
+    <% if pagy.next %>
+      <%= link_to pagy_url_for(pagy, pagy.next), class: "inline-flex items-center px-4 py-2 border border-slate-300 text-sm font-medium rounded-lg text-slate-700 bg-white hover:bg-slate-50 transition" do %>
+        Próximo &rarr;
+      <% end %>
+    <% else %>
+      <span class="inline-flex items-center px-4 py-2 border border-slate-200 text-sm font-medium rounded-lg text-slate-400 bg-slate-50 cursor-not-allowed">
+        Próximo &rarr;
+      </span>
+    <% end %>
+  </div>
+</nav>
