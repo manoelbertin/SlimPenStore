@@ -24,7 +24,7 @@ gem "tailwindcss-rails"
 gem "jbuilder", "~> 2.13"
 
 # Autenticação, Autorização & Segurança
-gem "devise", "~> 4.9"
+gem "devise", "~> 5.0"
 gem "pundit", "~> 2.4"
 gem "bcrypt", "~> 3.1.7"
 
