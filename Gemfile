@@ -43,7 +43,7 @@ gem "kamal", require: false
 gem "thruster", require: false
 
 # Active Storage & Processamento de Mídia
-gem "image_processing", "~> 1.13"
+gem "image_processing", "~> 2.0"
 gem "aws-sdk-s3", require: false
 
 # Suporte de Fuso Horário para Windows
