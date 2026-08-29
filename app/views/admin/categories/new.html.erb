@@ -1,0 +1,15 @@
+<!-- app/views/admin/categories/new.html.erb -->
+<div class="min-h-screen bg-zinc-950 py-10 px-4 sm:px-6 lg:px-8 text-zinc-100">
+  <div class="mx-auto max-w-2xl">
+
+    <div class="mb-8 pb-4 border-b border-zinc-800">
+      <%= link_to "&larr; Voltar para Categorias".html_safe, admin_categories_path, class: "text-xs font-semibold text-zinc-400 hover:text-emerald-400 transition" %>
+      <h1 class="mt-2 text-2xl font-black text-white">Criar Nova Categoria</h1>
+    </div>
+
+    <div class="rounded-3xl border border-zinc-800 bg-zinc-900/40 p-6 sm:p-8 backdrop-blur-sm">
+      <%= render "form", category: @category %>
+    </div>
+
+  </div>
+</div>

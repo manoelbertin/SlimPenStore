@@ -1,14 +1,8 @@
 # config/initializers/pagy.rb
 require 'pagy/extras/overflow'
-require 'pagy/extras/metadata'
-require 'pagy/extras/items'
 
-# Tratamento para quando o usuário acessa uma página inexistente (ex: page=999)
-# Redireciona de forma suave para a última página válida
+# Configuração de redirecionamento suave para a última página caso a URL peça página inexistente
 Pagy::DEFAULT[:overflow] = :last_page
 
-# Quantidade padrão de itens por página no catálogo
-Pagy::DEFAULT[:items] = 12
-
-# Limite máximo caso o usuário tente manipular o parâmetro ?items=1000 via URL
-Pagy::DEFAULT[:max_items] = 48
+# Quantidade de produtos exibidos por página no catálogo SlimPen
+Pagy::DEFAULT[:limit] = 12

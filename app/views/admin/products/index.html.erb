@@ -1,0 +1,121 @@
+<!-- app/views/admin/products/index.html.erb -->
+<div class="min-h-screen bg-zinc-950 py-10 px-4 sm:px-6 lg:px-8 text-zinc-100">
+  <div class="mx-auto max-w-7xl">
+
+    <!-- Header Admin -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-zinc-800">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="rounded-lg bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-400 uppercase tracking-widest">Painel Admin</span>
+          <h1 class="text-2xl font-black text-white">Gerenciar Produtos</h1>
+        </div>
+        <p class="mt-1 text-xs text-zinc-400">Controle de estoque, preços, dosagens e catálogo da SlimPen.</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <%= link_to admin_categories_path, class: "rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-zinc-300 hover:bg-zinc-800 hover:text-white transition" do %>
+          Ver Categorias
+        <% end %>
+        <%= link_to new_admin_product_path, class: "rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-zinc-950 hover:bg-emerald-400 transition" do %>
+          + Novo Produto
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Barra de Filtros no Painel -->
+    <div class="mt-6 flex flex-col sm:flex-row items-center gap-3">
+      <%= form_with url: admin_products_path, method: :get, class: "flex-1 flex gap-2 w-full", local: true do |f| %>
+        <%= f.text_field :query, value: params[:query], placeholder: "Filtrar por nome ou SKU...", class: "w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-2.5 text-xs text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none" %>
+        <%= f.select :category_id, options_from_collection_for_select(@categories, :id, :name, params[:category_id]), { prompt: "Todas as Categorias" }, class: "rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-xs text-zinc-300 focus:border-emerald-500 focus:outline-none" %>
+        <%= f.submit "Filtrar", class: "rounded-xl bg-zinc-800 px-4 py-2.5 text-xs font-bold text-zinc-200 hover:bg-zinc-700 transition cursor-pointer" %>
+        <% if params[:query].present? || params[:category_id].present? %>
+          <%= link_to "Limpar", admin_products_path, class: "rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-xs text-zinc-400 hover:text-white flex items-center" %>
+        <% end %>
+      <% end %>
+    </div>
+
+    <!-- Tabela Dark de Produtos -->
+    <div class="mt-6 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/40">
+      <table class="min-w-full divide-y divide-zinc-800 text-left text-xs">
+        <thead class="bg-zinc-900 text-zinc-400 uppercase tracking-wider font-bold">
+          <tr>
+            <th scope="col" class="py-3.5 pl-6 pr-3">Produto</th>
+            <th scope="col" class="px-3 py-3.5">Categoria</th>
+            <th scope="col" class="px-3 py-3.5">SKU</th>
+            <th scope="col" class="px-3 py-3.5">Preço Regular / Promo</th>
+            <th scope="col" class="px-3 py-3.5">Estoque</th>
+            <th scope="col" class="px-3 py-3.5">Status</th>
+            <th scope="col" class="relative py-3.5 pl-3 pr-6 text-right">Ações</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-zinc-800/60 font-medium text-zinc-200">
+          <% if @products.any? %>
+            <% @products.each do |prod| %>
+              <tr class="hover:bg-zinc-900/60 transition">
+                <td class="whitespace-nowrap py-4 pl-6 pr-3 font-bold text-white flex items-center gap-3">
+                  <div class="h-10 w-10 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-center overflow-hidden flex-shrink-0">
+                    <% if prod.images.attached? %>
+                      <%= image_tag prod.images.first, class: "h-full w-full object-cover" %>
+                    <% else %>
+                      <span class="text-[10px] font-bold text-zinc-600">SP</span>
+                    <% end %>
+                  </div>
+                  <div>
+                    <span><%= prod.name %></span>
+                    <% if prod.on_sale? %>
+                      <span class="ml-1.5 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-400">Oferta</span>
+                    <% end %>
+                  </div>
+                </td>
+                <td class="whitespace-nowrap px-3 py-4 text-zinc-300">
+                  <%= prod.category.name %>
+                </td>
+                <td class="whitespace-nowrap px-3 py-4 font-mono text-zinc-500">
+                  <%= prod.sku.presence || "-" %>
+                </td>
+                <td class="whitespace-nowrap px-3 py-4">
+                  <div><%= number_to_currency(prod.price, unit: "R$ ", separator: ",", delimiter: ".") %></div>
+                  <% if prod.promo_price.present? %>
+                    <div class="text-emerald-400 text-[11px] font-bold">
+                      Promo: <%= number_to_currency(prod.promo_price, unit: "R$ ", separator: ",", delimiter: ".") %>
+                    </div>
+                  <% end %>
+                </td>
+                <td class="whitespace-nowrap px-3 py-4">
+                  <% if prod.in_stock? %>
+                    <span class="inline-flex items-center gap-1 rounded-full bg-emerald-950/60 border border-emerald-500/30 px-2.5 py-0.5 text-xs text-emerald-400">
+                      <%= prod.stock_quantity %> un
+                    </span>
+                  <% else %>
+                    <span class="inline-flex items-center gap-1 rounded-full bg-rose-950/60 border border-rose-500/30 px-2.5 py-0.5 text-xs text-rose-400 font-bold">
+                      Esgotado
+                    </span>
+                  <% end %>
+                </td>
+                <td class="whitespace-nowrap px-3 py-4">
+                  <% if prod.published? %>
+                    <span class="text-emerald-400 font-semibold">● Ativo</span>
+                  <% else %>
+                    <span class="text-zinc-500 font-semibold">○ Oculto</span>
+                  <% end %>
+                </td>
+                <td class="whitespace-nowrap py-4 pl-3 pr-6 text-right space-x-2">
+                  <%= link_to "Ver Loja", product_path(prod), target: "_blank", class: "text-zinc-400 hover:text-white text-xs mr-2" %>
+                  <%= link_to "Editar", edit_admin_product_path(prod), class: "rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-xs font-bold text-zinc-200 hover:bg-zinc-700 hover:text-white transition" %>
+                  <%= button_to "Excluir", admin_product_path(prod), method: :delete, data: { turbo_confirm: "Excluir permanentemente o produto '#{prod.name}'?" }, class: "inline-block rounded-lg border border-rose-900/50 bg-rose-950/40 px-3 py-1.5 text-xs font-bold text-rose-400 hover:bg-rose-900/60 transition cursor-pointer" %>
+                </td>
+              </tr>
+            <% end %>
+          <% else %>
+            <tr>
+              <td colspan="7" class="py-12 text-center text-zinc-500">
+                Nenhum produto localizado com os critérios selecionados.
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>

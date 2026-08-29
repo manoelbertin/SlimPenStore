@@ -1,0 +1,125 @@
+<!-- app/views/admin/products/_form.html.erb -->
+<%= form_with model: [:admin, product], class: "space-y-8" do |f| %>
+
+  <% if product.errors.any? %>
+    <div class="rounded-2xl border border-rose-500/30 bg-rose-950/40 p-4 text-xs text-rose-300 backdrop-blur-sm">
+      <h3 class="font-bold mb-2 flex items-center gap-1.5 text-rose-400">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+        </svg>
+        Corrija os erros abaixo:
+      </h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <% product.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- Seção 1: Informações Básicas -->
+  <div class="space-y-4">
+    <h2 class="text-xs font-black uppercase tracking-wider text-emerald-400 border-b border-zinc-800 pb-2">Informações Gerais</h2>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div class="sm:col-span-2">
+        <%= f.label :name, "Nome do Produto", class: "block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2" %>
+        <%= f.text_field :name, placeholder: "Ex: SlimPen Starter 0.25mg", class: "w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" %>
+      </div>
+
+      <div>
+        <%= f.label :category_id, "Categoria", class: "block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2" %>
+        <%= f.collection_select :category_id, @categories, :id, :name, { prompt: "Selecione uma categoria" }, class: "w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" %>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div>
+        <%= f.label :sku, "Código SKU / Referência", class: "block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2" %>
+        <%= f.text_field :sku, placeholder: "Ex: SP-INIT-025", class: "w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm font-mono text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" %>
+      </div>
+
+      <div>
+        <%= f.label :stock_quantity, "Quantidade em Estoque", class: "block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2" %>
+        <%= f.number_field :stock_quantity, min: 0, class: "w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm text-zinc-100 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" %>
+      </div>
+    </div>
+
+    <div>
+      <%= f.label :description, "Descrição Técnica e Benefícios", class: "block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2" %>
+      <%= f.text_area :description, rows: 4, placeholder: "Descreva dosagens, recomendações de conservação (ex: 2°C a 8°C) e público-alvo...", class: "w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" %>
+    </div>
+  </div>
+
+  <!-- Seção 2: Preços e Promoções -->
+  <div class="space-y-4 pt-4">
+    <h2 class="text-xs font-black uppercase tracking-wider text-emerald-400 border-b border-zinc-800 pb-2">Preços e Descontos</h2>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div>
+        <%= f.label :price, "Preço Regular (R$)", class: "block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2" %>
+        <%= f.number_field :price, step: "0.01", min: 0, placeholder: "299.90", class: "w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm font-bold text-white focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" %>
+      </div>
+
+      <div>
+        <%= f.label :promo_price, "Preço Promocional (R$) - Opcional", class: "block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2" %>
+        <%= f.number_field :promo_price, step: "0.01", min: 0, placeholder: "249.90", class: "w-full rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 text-sm font-bold text-emerald-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500" %>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-6 pt-2">
+      <label class="inline-flex items-center gap-2.5 cursor-pointer">
+        <%= f.check_box :on_sale, class: "h-4 w-4 rounded border-zinc-800 bg-zinc-900 text-emerald-500 focus:ring-emerald-500" %>
+        <span class="text-xs font-semibold text-zinc-200">Ativar Badge de Promoção (Oferta)</span>
+      </label>
+
+      <label class="inline-flex items-center gap-2.5 cursor-pointer">
+        <%= f.check_box :published, class: "h-4 w-4 rounded border-zinc-800 bg-zinc-900 text-emerald-500 focus:ring-emerald-500" %>
+        <span class="text-xs font-semibold text-zinc-200">Publicado no Catálogo Público</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Seção 3: Upload de Imagens com Active Storage -->
+  <div class="space-y-4 pt-4">
+    <h2 class="text-xs font-black uppercase tracking-wider text-emerald-400 border-b border-zinc-800 pb-2">Imagens do Produto (Active Storage)</h2>
+
+    <!-- Galeria de Imagens Já Anexadas -->
+    <% if product.images.attached? %>
+      <div>
+        <p class="text-xs text-zinc-400 mb-3">Imagens atuais anexadas a este produto:</p>
+        <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <% product.images.each do |image| %>
+            <div class="group relative aspect-square overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 p-1">
+              <%= image_tag image, class: "h-full w-full object-cover rounded-xl", alt: product.name %>
+              <%= link_to purge_image_admin_product_path(product, image_id: image.id), data: { turbo_method: :delete, turbo_confirm: "Deseja remover esta imagem?" }, class: "absolute top-2 right-2 rounded-lg bg-rose-600/90 p-1.5 text-white hover:bg-rose-500 transition shadow-md" do %>
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <!-- Campo de Seleção de Novos Arquivos -->
+    <div class="rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/30 p-6 text-center">
+      <svg class="mx-auto h-8 w-8 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+      </svg>
+      <div class="mt-2 text-xs text-zinc-400">
+        <%= f.label :images, "Clique para selecionar fotos ou arraste arquivos", class: "font-bold text-emerald-400 hover:text-emerald-300 cursor-pointer" %>
+      </div>
+      <%= f.file_field :images, multiple: true, accept: "image/png,image/jpeg,image/webp", class: "mt-3 text-xs text-zinc-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-zinc-800 file:text-zinc-200 hover:file:bg-zinc-700" %>
+      <p class="mt-1 text-[10px] text-zinc-600">Formatos aceitos: JPG, PNG, WEBP.</p>
+    </div>
+  </div>
+
+  <!-- Botões de Ação -->
+  <div class="flex items-center gap-3 pt-6 border-t border-zinc-800">
+    <%= f.submit product.persisted? ? "Salvar Alterações" : "Cadastrar Produto", class: "rounded-xl bg-emerald-500 px-6 py-3 text-xs font-bold uppercase tracking-wider text-zinc-950 hover:bg-emerald-400 transition cursor-pointer" %>
+    <%= link_to "Cancelar", admin_products_path, class: "rounded-xl border border-zinc-800 bg-zinc-900 px-5 py-3 text-xs font-semibold text-zinc-400 hover:bg-zinc-800 hover:text-white transition" %>
+  </div>
+
+<% end %>

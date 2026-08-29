@@ -15,6 +15,11 @@ RSpec.configure do |config|
   config.infer_spec_type_from_file_location!
   config.filter_rails_from_backtrace!
 
+  # Habilita sign_in / sign_out do Devise em testes de request e controller
+  config.include Devise::Test::IntegrationHelpers, type: :request
+  config.include Devise::Test::ControllerHelpers, type: :controller
+  config.include Devise::Test::ControllerHelpers, type: :view
+
   # Métodos de síntese do FactoryBot (build, create) sem precisar prefixar
   config.include FactoryBot::Syntax::Methods
 end

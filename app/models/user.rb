@@ -7,6 +7,10 @@ class User < ApplicationRecord
   # Associações com endereços
   has_many :addresses, dependent: :destroy
 
+  def default_address
+    addresses.find_by(default_address: true) || addresses.first
+  end
+
   # Enum mapeado para o tipo PostgreSQL
   enum :role, { user: "user", admin: "admin" }, default: :user
 
