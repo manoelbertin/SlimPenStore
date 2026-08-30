@@ -10,12 +10,13 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_08_28_201210) do
+ActiveRecord::Schema[8.1].define(version: 2026_08_29_213944) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   # Custom types defined in this database.
   # Note that some types may not work with other database engines. Be careful if changing database.
+  create_enum "order_status", ["pending", "paid", "preparing", "shipped", "delivered", "canceled"]
   create_enum "role_user", ["user", "admin"]
 
   create_table "active_storage_attachments", force: :cascade do |t|
@@ -86,6 +87,59 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_28_201210) do
     t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
   end
 
+  create_table "order_items", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "order_id", null: false
+    t.string "product_name", null: false
+    t.bigint "product_variant_id", null: false
+    t.integer "quantity", default: 1, null: false
+    t.string "sku", null: false
+    t.decimal "subtotal", precision: 10, scale: 2, null: false
+    t.decimal "unit_price", precision: 10, scale: 2, null: false
+    t.datetime "updated_at", null: false
+    t.string "variant_name", null: false
+    t.index ["order_id", "product_variant_id"], name: "index_order_items_on_order_id_and_product_variant_id"
+    t.index ["order_id"], name: "index_order_items_on_order_id"
+    t.index ["product_variant_id"], name: "index_order_items_on_product_variant_id"
+  end
+
+  create_table "orders", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.decimal "discount_amount", precision: 10, scale: 2, default: "0.0", null: false
+    t.decimal "grand_total", precision: 10, scale: 2, default: "0.0", null: false
+    t.decimal "items_total", precision: 10, scale: 2, default: "0.0", null: false
+    t.text "notes"
+    t.string "order_number", null: false
+    t.string "payment_method"
+    t.decimal "shipping_fee", precision: 10, scale: 2, default: "0.0", null: false
+    t.jsonb "shipping_snapshot", default: {}, null: false
+    t.enum "status", default: "pending", null: false, enum_type: "order_status"
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["order_number"], name: "index_orders_on_order_number", unique: true
+    t.index ["shipping_snapshot"], name: "index_orders_on_shipping_snapshot", using: :gin
+    t.index ["status"], name: "index_orders_on_status"
+    t.index ["user_id"], name: "index_orders_on_user_id"
+  end
+
+  create_table "product_variants", force: :cascade do |t|
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.boolean "on_sale", default: false, null: false
+    t.string "option_label", null: false
+    t.decimal "price", precision: 10, scale: 2, null: false
+    t.bigint "product_id", null: false
+    t.decimal "promo_price", precision: 10, scale: 2
+    t.string "sku", null: false
+    t.integer "stock_quantity", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.integer "weight_in_grams", default: 0, null: false
+    t.index ["active"], name: "index_product_variants_on_active"
+    t.index ["product_id", "option_label"], name: "index_product_variants_on_product_id_and_option_label", unique: true
+    t.index ["product_id"], name: "index_product_variants_on_product_id"
+    t.index ["sku"], name: "index_product_variants_on_sku", unique: true
+  end
+
   create_table "products", force: :cascade do |t|
     t.bigint "category_id", null: false
     t.datetime "created_at", null: false
@@ -123,5 +177,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_28_201210) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "addresses", "users", on_delete: :cascade
+  add_foreign_key "order_items", "orders", on_delete: :cascade
+  add_foreign_key "order_items", "product_variants", on_delete: :restrict
+  add_foreign_key "orders", "users"
+  add_foreign_key "product_variants", "products", on_delete: :cascade
   add_foreign_key "products", "categories", on_delete: :restrict
 end

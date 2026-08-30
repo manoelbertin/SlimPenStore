@@ -1,7 +1,11 @@
 # spec/factories/categories.rb
 FactoryBot.define do
   factory :category do
-    name { "#{Faker::Commerce.unique.department(max: 1)} #{SecureRandom.hex(3)}" }
-    position { 0 }
+    sequence(:name) { |n| "Categoria Especial #{n}" }
+    sequence(:position) { |n| n }
+
+    after(:build) do |category|
+      category.slug ||= category.name.parameterize if category.name.present?
+    end
   end
 end

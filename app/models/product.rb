@@ -5,6 +5,7 @@ class Product < ApplicationRecord
 
   # Associações
   belongs_to :category
+  has_many :variants, class_name: "ProductVariant", dependent: :destroy
 
   # Active Storage (se for anexar imagens dos produtos)
   has_many_attached :images
@@ -36,6 +37,19 @@ class Product < ApplicationRecord
 
   def should_generate_new_friendly_id?
     name_changed? || super
+  end
+
+  # Métodos delegados e auxiliares para variantes
+  def total_stock
+    variants.any? ? variants.sum(:stock_quantity) : stock_quantity
+  end
+
+  def default_variant
+    variants.active.first
+  end
+
+  def has_multiple_variants?
+    variants.active.count > 1
   end
 
   private

@@ -7,6 +7,8 @@ class User < ApplicationRecord
   # Associações com endereços
   has_many :addresses, dependent: :destroy
 
+  has_many :orders, dependent: :restrict_with_error
+
   def default_address
     addresses.find_by(default_address: true) || addresses.first
   end

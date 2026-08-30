@@ -19,9 +19,6 @@ RSpec.configure do |config|
   config.include Devise::Test::IntegrationHelpers, type: :request
   config.include Devise::Test::ControllerHelpers, type: :controller
   config.include Devise::Test::ControllerHelpers, type: :view
-
-  # Métodos de síntese do FactoryBot (build, create) sem precisar prefixar
-  config.include FactoryBot::Syntax::Methods
 end
 
 # Configuração do Shoulda Matchers
@@ -29,5 +26,17 @@ Shoulda::Matchers.configure do |config|
   config.integrate do |with|
     with.test_framework :rspec
     with.library :rails
+  end
+end
+
+# Configuração do FACTORY BOT
+require 'factory_bot_rails'
+
+RSpec.configure do |config|
+  # Métodos de síntese do FactoryBot (build, create) sem precisar prefixar
+  config.include FactoryBot::Syntax::Methods
+
+  config.before(:suite) do
+    FactoryBot.find_definitions if FactoryBot.factories.count.zero?
   end
 end
