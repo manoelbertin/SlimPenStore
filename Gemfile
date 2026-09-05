@@ -88,7 +88,7 @@ group :test do
   gem "selenium-webdriver", "~> 4.25"
   gem "shoulda-matchers", "~> 6.4"
   gem "database_cleaner-active_record", "~> 2.2"
-  gem "webmock", "~> 3.24"
+  gem "webmock", "~> 3.26"
   gem "vcr", "~> 6.3"
   gem "simplecov", require: false
 end
