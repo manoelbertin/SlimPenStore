@@ -95,4 +95,4 @@ end
 
 gem "friendly_id", "~> 5.5", require: "friendly_id"
 gem "simple_form", "~> 5.3", require: "simple_form"
-gem "pagy", "~> 9.0"
+gem "pagy", "~> 43.6"
